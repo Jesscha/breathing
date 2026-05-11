@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)file:///Users/jesse/Downloads/wim-hof-breathing_2.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Wim Hof · Breath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Wim Hof · Breath_files/css2" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  
+  :root {
+    --ink: #e8e4dc;
+    --ink-dim: #8a857c;
+    --ink-faint: #4a4640;
+    --bg: #0a0908;
+    --bg-warm: #1a1612;
+    --accent: #d4a574;
+    --inhale: #a8c8d8;
+    --hold: #d4a574;
+    --exhale: #c89878;
+    --recovery: #98b89c;
+  }
+  
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  
+  body {
+    background: 
+      radial-gradient(ellipse at 50% 20%, rgba(212, 165, 116, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(168, 200, 216, 0.05) 0%, transparent 50%),
+      var(--bg);
+    position: relative;
+  }
+  
+  /* Grain texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 100;
+    mix-blend-mode: overlay;
+  }
+  
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
+    position: relative;
+  }
+  
+  /* Header */
+  .header {
+    padding: 24px 28px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 2;
+  }
+  
+  .brand {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+  
+  .brand .dot {
+    color: var(--accent);
+    margin: 0 6px;
+  }
+  
+  .round-indicator {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    text-align: right;
+  }
+  
+  .round-indicator .num {
+    color: var(--ink);
+    font-size: 14px;
+    margin-left: 4px;
+  }
+  
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .sound-toggle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--ink-faint);
+    background: transparent;
+    color: var(--ink-dim);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    padding: 0;
+  }
+  
+  .sound-toggle:hover {
+    border-color: var(--ink-dim);
+    color: var(--ink);
+  }
+  
+  .sound-toggle.on {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 12px rgba(212, 165, 116, 0.2);
+  }
+  
+  .sound-toggle svg {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .sound-toggle .wave {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .sound-toggle.on .wave {
+    opacity: 1;
+    animation: sound-wave 2s ease-in-out infinite;
+  }
+  
+  @keyframes sound-wave {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+  
+  /* Main breathing area */
+  .stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+  }
+  
+  .phase-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    height: 14px;
+    transition: color 0.6s ease;
+  }
+  
+  .phase-label.active { color: var(--accent); }
+  
+  /* Orb */
+  .orb-container {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .orb-rings {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid var(--ink-faint);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .ring-1 { width: 280px; height: 280px; opacity: 0.3; }
+  .ring-2 { width: 220px; height: 220px; opacity: 0.5; }
+  .ring-3 { width: 160px; height: 160px; opacity: 0.7; }
+  
+  .orb {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, 
+      rgba(212, 165, 116, 0.4) 0%, 
+      rgba(212, 165, 116, 0.15) 40%, 
+      transparent 70%);
+    box-shadow: 
+      0 0 60px rgba(212, 165, 116, 0.2),
+      inset 0 0 40px rgba(212, 165, 116, 0.1);
+    position: relative;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .orb::before {
+    content: '';
+    position: absolute;
+    inset: 20%;
+    border-radius: 50%;
+    background: radial-gradient(circle, 
+      rgba(232, 228, 220, 0.15) 0%, 
+      transparent 60%);
+    filter: blur(8px);
+  }
+  
+  /* Breathing animation states */
+  .breathing.inhale .orb {
+    transform: scale(1.6);
+    background: radial-gradient(circle at 30% 30%, 
+      rgba(168, 200, 216, 0.5) 0%, 
+      rgba(168, 200, 216, 0.2) 40%, 
+      transparent 70%);
+    box-shadow: 0 0 100px rgba(168, 200, 216, 0.3);
+  }
+  
+  .breathing.exhale .orb {
+    transform: scale(0.7);
+    background: radial-gradient(circle at 30% 30%, 
+      rgba(200, 152, 120, 0.3) 0%, 
+      rgba(200, 152, 120, 0.1) 40%, 
+      transparent 70%);
+  }
+  
+  .breathing.hold .orb {
+    transform: scale(0.7);
+    background: radial-gradient(circle at 30% 30%, 
+      rgba(212, 165, 116, 0.5) 0%, 
+      rgba(212, 165, 116, 0.2) 40%, 
+      transparent 70%);
+    box-shadow: 0 0 80px rgba(212, 165, 116, 0.3);
+  }
+  
+  .breathing.recovery .orb {
+    transform: scale(1.2);
+    background: radial-gradient(circle at 30% 30%, 
+      rgba(152, 184, 156, 0.4) 0%, 
+      rgba(152, 184, 156, 0.15) 40%, 
+      transparent 70%);
+    box-shadow: 0 0 80px rgba(152, 184, 156, 0.25);
+  }
+  
+  /* Counter / Timer */
+  .counter {
+    margin-top: 50px;
+    text-align: center;
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .count-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 72px;
+    line-height: 1;
+    color: var(--ink);
+    font-feature-settings: 'lnum';
+    transition: color 0.4s ease;
+  }
+  
+  .count-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+  
+  /* Idle state quote */
+  .quote {
+    text-align: center;
+    max-width: 320px;
+    padding: 0 20px;
+  }
+  
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  
+  .quote-author {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+  
+  /* Bottom controls */
+  .controls {
+    padding: 20px 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 2;
+  }
+  
+  .settings-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  
+  .setting {
+    flex: 1;
+    background: rgba(232, 228, 220, 0.03);
+    border: 1px solid var(--ink-faint);
+    border-radius: 2px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .setting:active { transform: scale(0.98); }
+  .setting:hover { border-color: var(--ink-dim); background: rgba(232, 228, 220, 0.05); }
+  
+  .setting-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  
+  .setting-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--ink);
+  }
+  
+  .setting-value .unit {
+    font-size: 11px;
+    color: var(--ink-dim);
+    margin-left: 3px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  
+  /* Start button */
+  .start-btn {
+    width: 100%;
+    padding: 18px;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .start-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+    z-index: -1;
+  }
+  
+  .start-btn:hover { color: var(--bg); }
+  .start-btn:hover::before { transform: translateY(0); }
+  .start-btn:active { transform: scale(0.98); }
+  
+  .start-btn.active {
+    border-color: var(--ink-faint);
+    color: var(--ink-dim);
+  }
+  
+  /* Modal for settings */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 9, 8, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    padding: 24px;
+  }
+  
+  .modal-overlay.show { display: flex; }
+  
+  .modal {
+    background: var(--bg-warm);
+    border: 1px solid var(--ink-faint);
+    border-radius: 4px;
+    padding: 32px 28px;
+    max-width: 360px;
+    width: 100%;
+  }
+  
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  
+  .modal-subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  
+  .modal-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  
+  .option-chip {
+    flex: 1;
+    min-width: 60px;
+    padding: 14px 8px;
+    background: transparent;
+    border: 1px solid var(--ink-faint);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s ease;
+  }
+  
+  .option-chip:hover { border-color: var(--ink-dim); }
+  .option-chip.selected {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(212, 165, 116, 0.08);
+  }
+  
+  .modal-close {
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    border: 1px solid var(--ink-faint);
+    color: var(--ink-dim);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s ease;
+  }
+  
+  .modal-close:hover { color: var(--ink); border-color: var(--ink-dim); }
+  
+  /* Progress dots */
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 16px;
+    height: 6px;
+  }
+  
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+    transition: all 0.3s ease;
+  }
+  
+  .dot.completed { background: var(--ink-dim); }
+  .dot.active { 
+    background: var(--accent); 
+    box-shadow: 0 0 8px var(--accent);
+  }
+  
+  /* Hidden helper */
+  .hidden { display: none !important; }
+  
+  /* Subtle pulse for instructions */
+  @keyframes subtle-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+  
+  .pulse { animation: subtle-pulse 2s ease-in-out infinite; }
+  
+  /* Tap to continue */
+  .tap-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    margin-top: 24px;
+    animation: subtle-pulse 2s ease-in-out infinite;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  
+  <header class="header">
+    <div class="brand">Wim<span class="dot">·</span>Hof<span class="dot">·</span>Method</div>
+    <div class="header-right">
+      <button class="sound-toggle" id="soundToggle" aria-label="Toggle ambient sound">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <path class="wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path class="wave" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+      <div class="round-indicator">
+        <span>Round</span><span class="num" id="roundDisplay">—</span>
+      </div>
+    </div>
+  </header>
+  
+  <main class="stage" id="stage">
+    
+    <!-- Idle state -->
+    <div id="idleState">
+      <div class="quote">
+        <div class="quote-text">"The cold is my warm friend."</div>
+        <div class="quote-author">— Wim Hof</div>
+      </div>
+    </div>
+    
+    <!-- Active breathing state -->
+    <div id="activeState" class="hidden" style="display:flex; flex-direction:column; align-items:center;">
+      <div class="phase-label" id="phaseLabel">Prepare</div>
+      
+      <div class="orb-container" id="orbContainer">
+        <div class="orb-rings">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+        </div>
+        <div class="orb" id="orb"></div>
+      </div>
+      
+      <div class="counter">
+        <div class="count-number" id="countNumber">—</div>
+        <div class="count-label" id="countLabel">Breaths</div>
+      </div>
+      
+      <div class="progress-dots" id="progressDots"></div>
+    </div>
+    
+  </main>
+  
+  <footer class="controls">
+    <div class="settings-row" id="settingsRow">
+      <div class="setting" data-setting="rounds">
+        <div class="setting-label">Rounds</div>
+        <div class="setting-value"><span id="roundsValue">3</span></div>
+      </div>
+      <div class="setting" data-setting="breaths">
+        <div class="setting-label">Breaths</div>
+        <div class="setting-value"><span id="breathsValue">30</span></div>
+      </div>
+      <div class="setting" data-setting="pace">
+        <div class="setting-label">Pace</div>
+        <div class="setting-value"><span id="paceValue">Med</span></div>
+      </div>
+    </div>
+    
+    <button class="start-btn" id="startBtn">Begin Session</button>
+  </footer>
+  
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle">Rounds</div>
+    <div class="modal-subtitle" id="modalSubtitle">How many cycles</div>
+    <div class="modal-options" id="modalOptions"></div>
+    <button class="modal-close" id="modalClose">Done</button>
+  </div>
+</div>
+
+<script>
+  // ============ STATE ============
+  const state = {
+    rounds: 3,
+    breaths: 30,
+    pace: 'medium', // slow=2.4s, medium=1.8s, fast=1.2s per breath
+    isRunning: false,
+    currentRound: 0,
+    currentBreath: 0,
+    phase: 'idle', // idle, breathing, hold, recovery
+    holdSeconds: 0,
+    timer: null,
+    breathTimer: null,
+  };
+  
+  const PACE_CONFIG = {
+    slow:   { duration: 2400, label: 'Slow' },
+    medium: { duration: 1800, label: 'Med' },
+    fast:   { duration: 1200, label: 'Fast' },
+  };
+  
+  const SETTINGS_OPTIONS = {
+    rounds:  { values: [2, 3, 4, 5, 6], title: 'Rounds', subtitle: 'How many cycles' },
+    breaths: { values: [20, 25, 30, 35, 40], title: 'Breaths', subtitle: 'Per round' },
+    pace:    { values: ['slow', 'medium', 'fast'], title: 'Pace', subtitle: 'Breath speed' },
+  };
+  
+  // ============ ELEMENTS ============
+  const $ = (id) => document.getElementById(id);
+  const idleState = $('idleState');
+  const activeState = $('activeState');
+  const phaseLabel = $('phaseLabel');
+  const orbContainer = $('orbContainer');
+  const countNumber = $('countNumber');
+  const countLabel = $('countLabel');
+  const progressDots = $('progressDots');
+  const startBtn = $('startBtn');
+  const settingsRow = $('settingsRow');
+  const roundDisplay = $('roundDisplay');
+  const modalOverlay = $('modalOverlay');
+  const modalTitle = $('modalTitle');
+  const modalSubtitle = $('modalSubtitle');
+  const modalOptions = $('modalOptions');
+  const modalClose = $('modalClose');
+  
+  // ============ AUDIO ENGINE ============
+  // Synthesizes meditative ambient music: drone bed + slow pad + occasional bowl chimes
+  const audio = {
+    ctx: null,
+    masterGain: null,
+    musicGain: null,
+    cueGain: null,
+    nodes: [],     // long-lived oscillators/lfos for drone & pad
+    enabled: false, // user toggled music on?
+    playing: false, // music currently playing?
+  };
+  
+  function initAudio() {
+    if (audio.ctx) return;
+    try {
+      audio.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      audio.masterGain = audio.ctx.createGain();
+      audio.masterGain.gain.value = 1;
+      audio.masterGain.connect(audio.ctx.destination);
+      
+      audio.musicGain = audio.ctx.createGain();
+      audio.musicGain.gain.value = 0;
+      audio.musicGain.connect(audio.masterGain);
+      
+      audio.cueGain = audio.ctx.createGain();
+      audio.cueGain.gain.value = 1;
+      audio.cueGain.connect(audio.masterGain);
+    } catch(e) {}
+  }
+  
+  // Single-shot tone for breath cues (independent of music)
+  function tone(freq = 440, dur = 0.15, vol = 0.08) {
+    if (!audio.ctx) return;
+    const osc = audio.ctx.createOscillator();
+    const gain = audio.ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, audio.ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(vol, audio.ctx.currentTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, audio.ctx.currentTime + dur);
+    osc.connect(gain).connect(audio.cueGain);
+    osc.start();
+    osc.stop(audio.ctx.currentTime + dur);
+  }
+  
+  // ---- Ambient music: drone in C, with pad swells and singing bowl ----
+  // Frequencies (Hz) — C2 root with fifth + octave harmonic stack
+  const DRONE_FREQS = [65.41, 98.00, 130.81, 196.00]; // C2, G2, C3, G3
+  const PAD_NOTES   = [261.63, 311.13, 392.00, 466.16]; // C4, Eb4, G4, Bb4 (Cm7 feel)
+  
+  function startMusic() {
+    if (!audio.ctx || audio.playing) return;
+    audio.playing = true;
+    const ctx = audio.ctx;
+    const now = ctx.currentTime;
+    
+    // ---- Drone bed (sine + saw blend through lowpass + slow tremolo) ----
+    const droneBus = ctx.createGain();
+    droneBus.gain.value = 0.18;
+    
+    const droneFilter = ctx.createBiquadFilter();
+    droneFilter.type = 'lowpass';
+    droneFilter.frequency.value = 700;
+    droneFilter.Q.value = 0.5;
+    
+    droneBus.connect(droneFilter).connect(audio.musicGain);
+    
+    DRONE_FREQS.forEach((freq, i) => {
+      // Sine layer
+      const sine = ctx.createOscillator();
+      sine.type = 'sine';
+      sine.frequency.value = freq;
+      // Tiny detune for warmth
+      sine.detune.value = (i % 2 === 0 ? -3 : 3);
+      
+      const sineGain = ctx.createGain();
+      sineGain.gain.value = 1 / (i + 1.5); // higher harmonics softer
+      sine.connect(sineGain).connect(droneBus);
+      sine.start(now);
+      
+      // Slow LFO on amplitude for breathing texture
+      const lfo = ctx.createOscillator();
+      lfo.frequency.value = 0.07 + i * 0.013; // very slow, prime-ish
+      const lfoGain = ctx.createGain();
+      lfoGain.gain.value = 0.15;
+      lfo.connect(lfoGain).connect(sineGain.gain);
+      lfo.start(now);
+      
+      audio.nodes.push(sine, lfo);
+    });
+    
+    // ---- Pad: slowly arpeggiating note swells ----
+    const padBus = ctx.createGain();
+    padBus.gain.value = 0;
+    const padFilter = ctx.createBiquadFilter();
+    padFilter.type = 'lowpass';
+    padFilter.frequency.value = 1800;
+    padFilter.Q.value = 1.2;
+    padBus.connect(padFilter).connect(audio.musicGain);
+    
+    audio.padBus = padBus;
+    audio.padScheduler = scheduleNextPad(now + 4);
+    
+    // ---- Singing-bowl style chime, scheduled occasionally ----
+    audio.bowlScheduler = scheduleNextBowl(now + 8);
+    
+    // Fade music in
+    audio.musicGain.gain.cancelScheduledValues(now);
+    audio.musicGain.gain.setValueAtTime(audio.musicGain.gain.value, now);
+    audio.musicGain.gain.linearRampToValueAtTime(0.85, now + 3);
+  }
+  
+  function scheduleNextPad(when) {
+    if (!audio.ctx || !audio.playing) return null;
+    const ctx = audio.ctx;
+    const note = PAD_NOTES[Math.floor(Math.random() * PAD_NOTES.length)];
+    
+    // Each pad swell: slow attack, long sustain, slow release
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    osc1.type = 'sine';
+    osc2.type = 'triangle';
+    osc1.frequency.value = note;
+    osc2.frequency.value = note * 1.005; // chorusing
+    
+    const env = ctx.createGain();
+    env.gain.value = 0;
+    osc1.connect(env);
+    osc2.connect(env);
+    env.connect(audio.padBus);
+    
+    const attack = 4 + Math.random() * 2;
+    const sustain = 5 + Math.random() * 3;
+    const release = 6 + Math.random() * 2;
+    const peak = 0.12;
+    
+    env.gain.setValueAtTime(0, when);
+    env.gain.linearRampToValueAtTime(peak, when + attack);
+    env.gain.setValueAtTime(peak, when + attack + sustain);
+    env.gain.exponentialRampToValueAtTime(0.001, when + attack + sustain + release);
+    
+    osc1.start(when);
+    osc2.start(when);
+    osc1.stop(when + attack + sustain + release + 0.1);
+    osc2.stop(when + attack + sustain + release + 0.1);
+    
+    audio.padBus.gain.setValueAtTime(0.6, when);
+    
+    // Schedule next pad while this one is still in sustain
+    const nextWhen = when + attack + sustain + Math.random() * 2;
+    const id = setTimeout(() => {
+      if (audio.playing) audio.padScheduler = scheduleNextPad(audio.ctx.currentTime + 0.1);
+    }, (nextWhen - ctx.currentTime) * 1000);
+    return id;
+  }
+  
+  function scheduleNextBowl(when) {
+    if (!audio.ctx || !audio.playing) return null;
+    const ctx = audio.ctx;
+    
+    // Bowl: bell-like with multiple inharmonic partials, long decay
+    const fundamental = [130.81, 196.00, 261.63][Math.floor(Math.random() * 3)]; // C3, G3, C4
+    const partials = [1, 2.756, 5.404, 8.933]; // bell-ish ratios
+    
+    const bowlBus = ctx.createGain();
+    bowlBus.gain.value = 0.0;
+    bowlBus.connect(audio.musicGain);
+    
+    partials.forEach((ratio, i) => {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = fundamental * ratio;
+      
+      const partialGain = ctx.createGain();
+      const amp = 0.25 / Math.pow(i + 1, 0.7);
+      partialGain.gain.setValueAtTime(0, when);
+      partialGain.gain.linearRampToValueAtTime(amp, when + 0.02);
+      partialGain.gain.exponentialRampToValueAtTime(0.001, when + 6 + Math.random() * 2);
+      
+      osc.connect(partialGain).connect(bowlBus);
+      osc.start(when);
+      osc.stop(when + 9);
+    });
+    
+    bowlBus.gain.setValueAtTime(0.5, when);
+    
+    // Next bowl: 25–55s later, irregular
+    const nextDelay = 25000 + Math.random() * 30000;
+    const id = setTimeout(() => {
+      if (audio.playing) audio.bowlScheduler = scheduleNextBowl(audio.ctx.currentTime + 0.1);
+    }, nextDelay);
+    return id;
+  }
+  
+  function stopMusic() {
+    if (!audio.ctx || !audio.playing) return;
+    const ctx = audio.ctx;
+    const now = ctx.currentTime;
+    
+    // Fade out then kill nodes
+    audio.musicGain.gain.cancelScheduledValues(now);
+    audio.musicGain.gain.setValueAtTime(audio.musicGain.gain.value, now);
+    audio.musicGain.gain.linearRampToValueAtTime(0, now + 1.5);
+    
+    audio.playing = false;
+    if (audio.padScheduler) clearTimeout(audio.padScheduler);
+    if (audio.bowlScheduler) clearTimeout(audio.bowlScheduler);
+    
+    setTimeout(() => {
+      audio.nodes.forEach(n => { try { n.stop(); } catch(e) {} });
+      audio.nodes = [];
+    }, 1700);
+  }
+  
+  // Phase-aware music coloring: shift filter brightness by phase
+  function setMusicMood(phase) {
+    if (!audio.ctx || !audio.playing) return;
+    // Find drone filter via traversal isn't ideal; instead store reference
+    // (kept simple: subtle gain duck during hold for stillness)
+    const now = audio.ctx.currentTime;
+    let target = 0.85;
+    if (phase === 'hold') target = 0.55;       // quieter during retention
+    else if (phase === 'recovery') target = 0.7;
+    else if (phase === 'idle') target = 0.85;
+    audio.musicGain.gain.cancelScheduledValues(now);
+    audio.musicGain.gain.setValueAtTime(audio.musicGain.gain.value, now);
+    audio.musicGain.gain.linearRampToValueAtTime(target, now + 1.5);
+  }
+  
+  // ============ HAPTICS ============
+  function haptic(pattern = 10) {
+    if (navigator.vibrate) navigator.vibrate(pattern);
+  }
+  
+  // ============ DISPLAY UPDATES ============
+  function updateSettings() {
+    $('roundsValue').textContent = state.rounds;
+    $('breathsValue').textContent = state.breaths;
+    $('paceValue').textContent = PACE_CONFIG[state.pace].label;
+  }
+  
+  function renderProgressDots() {
+    progressDots.innerHTML = '';
+    for (let i = 0; i < state.rounds; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot';
+      if (i < state.currentRound - 1) d.classList.add('completed');
+      else if (i === state.currentRound - 1) d.classList.add('active');
+      progressDots.appendChild(d);
+    }
+  }
+  
+  function setPhase(phase) {
+    state.phase = phase;
+    orbContainer.classList.remove('breathing', 'inhale', 'exhale', 'hold', 'recovery');
+    
+    if (phase === 'inhale' || phase === 'exhale') {
+      orbContainer.classList.add('breathing', phase);
+    } else if (phase === 'hold') {
+      orbContainer.classList.add('breathing', 'hold');
+    } else if (phase === 'recovery') {
+      orbContainer.classList.add('breathing', 'recovery');
+    }
+  }
+  
+  // ============ BREATHING SESSION ============
+  function startSession() {
+    initAudio();
+    // Resume audio context (required after user gesture on mobile)
+    if (audio.ctx && audio.ctx.state === 'suspended') audio.ctx.resume();
+    if (audio.enabled) startMusic();
+    
+    state.isRunning = true;
+    state.currentRound = 0;
+    
+    idleState.classList.add('hidden');
+    activeState.classList.remove('hidden');
+    settingsRow.style.opacity = '0.3';
+    settingsRow.style.pointerEvents = 'none';
+    startBtn.textContent = 'End Session';
+    startBtn.classList.add('active');
+    
+    nextRound();
+  }
+  
+  function endSession() {
+    state.isRunning = false;
+    clearTimeout(state.timer);
+    clearInterval(state.breathTimer);
+    stopMusic();
+    
+    idleState.classList.remove('hidden');
+    activeState.classList.add('hidden');
+    settingsRow.style.opacity = '1';
+    settingsRow.style.pointerEvents = 'auto';
+    startBtn.textContent = 'Begin Session';
+    startBtn.classList.remove('active');
+    roundDisplay.textContent = '—';
+    
+    setPhase('idle');
+    haptic([30, 50, 30]);
+  }
+  
+  function nextRound() {
+    state.currentRound++;
+    if (state.currentRound > state.rounds) {
+      finishSession();
+      return;
+    }
+    
+    roundDisplay.textContent = `${state.currentRound}/${state.rounds}`;
+    renderProgressDots();
+    state.currentBreath = 0;
+    
+    // Brief intro pause
+    phaseLabel.textContent = `Round ${state.currentRound}`;
+    phaseLabel.classList.add('active');
+    countNumber.textContent = '—';
+    countLabel.textContent = 'Get ready';
+    setPhase('idle');
+    
+    state.timer = setTimeout(() => {
+      startBreathingPhase();
+    }, 2000);
+  }
+  
+  function startBreathingPhase() {
+    state.currentBreath = 0;
+    countLabel.textContent = 'Breaths';
+    phaseLabel.textContent = 'Breathe';
+    setMusicMood('breathing');
+    
+    doBreath();
+  }
+  
+  function doBreath() {
+    if (!state.isRunning) return;
+    
+    state.currentBreath++;
+    if (state.currentBreath > state.breaths) {
+      startHoldPhase();
+      return;
+    }
+    
+    countNumber.textContent = state.currentBreath;
+    const halfDur = PACE_CONFIG[state.pace].duration / 2;
+    
+    // Inhale
+    phaseLabel.textContent = 'Inhale';
+    setPhase('inhale');
+    tone(440, 0.12, 0.05);
+    haptic(8);
+    
+    state.timer = setTimeout(() => {
+      if (!state.isRunning) return;
+      // Exhale (let go - shorter feel via state)
+      phaseLabel.textContent = 'Let go';
+      setPhase('exhale');
+      tone(330, 0.1, 0.04);
+      
+      state.timer = setTimeout(() => {
+        if (!state.isRunning) return;
+        doBreath();
+      }, halfDur);
+    }, halfDur);
+  }
+  
+  function startHoldPhase() {
+    phaseLabel.textContent = 'Hold (Empty Lungs)';
+    setPhase('hold');
+    setMusicMood('hold');
+    countLabel.textContent = 'Seconds';
+    state.holdSeconds = 0;
+    countNumber.textContent = '0';
+    tone(220, 0.4, 0.06);
+    haptic([40, 30, 40]);
+    
+    state.breathTimer = setInterval(() => {
+      if (!state.isRunning) return;
+      state.holdSeconds++;
+      countNumber.textContent = state.holdSeconds;
+      
+      // Subtle audio cue every 15s
+      if (state.holdSeconds % 15 === 0) tone(330, 0.1, 0.03);
+    }, 1000);
+  }
+  
+  function startRecoveryPhase() {
+    clearInterval(state.breathTimer);
+    
+    phaseLabel.textContent = 'Recovery (Hold In)';
+    setPhase('recovery');
+    setMusicMood('recovery');
+    countLabel.textContent = 'Seconds';
+    let recoverySeconds = 15;
+    countNumber.textContent = recoverySeconds;
+    tone(523, 0.3, 0.06);
+    haptic([20, 20, 20]);
+    
+    state.breathTimer = setInterval(() => {
+      if (!state.isRunning) return;
+      recoverySeconds--;
+      countNumber.textContent = recoverySeconds;
+      
+      if (recoverySeconds <= 0) {
+        clearInterval(state.breathTimer);
+        tone(440, 0.2, 0.06);
+        haptic(30);
+        state.timer = setTimeout(() => nextRound(), 800);
+      }
+    }, 1000);
+  }
+  
+  function finishSession() {
+    phaseLabel.textContent = 'Complete';
+    countNumber.textContent = '✓';
+    countLabel.textContent = 'Well done';
+    setPhase('recovery');
+    tone(523, 0.4, 0.08);
+    setTimeout(() => tone(659, 0.4, 0.08), 200);
+    haptic([50, 80, 50, 80, 100]);
+    
+    state.timer = setTimeout(() => endSession(), 3500);
+  }
+  
+  // ============ TAP TO ADVANCE (during hold phase) ============
+  orbContainer.addEventListener('click', () => {
+    if (!state.isRunning) return;
+    if (state.phase === 'hold') {
+      startRecoveryPhase();
+    }
+  });
+  
+  // Add tap hint during hold
+  const observer = new MutationObserver(() => {
+    if (state.phase === 'hold' && !$('tapHint')) {
+      const hint = document.createElement('div');
+      hint.id = 'tapHint';
+      hint.className = 'tap-hint';
+      hint.textContent = 'Tap orb when ready to inhale';
+      hint.style.position = 'absolute';
+      hint.style.bottom = '20px';
+      hint.style.left = '50%';
+      hint.style.transform = 'translateX(-50%)';
+      activeState.appendChild(hint);
+    } else if (state.phase !== 'hold' && $('tapHint')) {
+      $('tapHint').remove();
+    }
+  });
+  observer.observe(phaseLabel, { childList: true, characterData: true, subtree: true });
+  
+  // ============ START / STOP ============
+  startBtn.addEventListener('click', () => {
+    if (state.isRunning) {
+      if (confirm('End the current session?')) endSession();
+    } else {
+      startSession();
+    }
+  });
+  
+  // ============ SETTINGS MODAL ============
+  let activeSetting = null;
+  
+  settingsRow.addEventListener('click', (e) => {
+    const setting = e.target.closest('.setting');
+    if (!setting || state.isRunning) return;
+    activeSetting = setting.dataset.setting;
+    openModal(activeSetting);
+  });
+  
+  function openModal(settingKey) {
+    const opts = SETTINGS_OPTIONS[settingKey];
+    modalTitle.textContent = opts.title;
+    modalSubtitle.textContent = opts.subtitle;
+    modalOptions.innerHTML = '';
+    
+    opts.values.forEach(val => {
+      const chip = document.createElement('button');
+      chip.className = 'option-chip';
+      chip.textContent = settingKey === 'pace' ? PACE_CONFIG[val].label : val;
+      chip.dataset.value = val;
+      if (state[settingKey] === val) chip.classList.add('selected');
+      chip.addEventListener('click', () => {
+        state[settingKey] = settingKey === 'rounds' || settingKey === 'breaths' ? Number(val) : val;
+        modalOptions.querySelectorAll('.option-chip').forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+        updateSettings();
+        haptic(5);
+      });
+      modalOptions.appendChild(chip);
+    });
+    
+    modalOverlay.classList.add('show');
+  }
+  
+  modalClose.addEventListener('click', () => {
+    modalOverlay.classList.remove('show');
+  });
+  
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) modalOverlay.classList.remove('show');
+  });
+  
+  // ============ SOUND TOGGLE ============
+  const soundToggle = $('soundToggle');
+  
+  soundToggle.addEventListener('click', () => {
+    initAudio();
+    if (audio.ctx && audio.ctx.state === 'suspended') audio.ctx.resume();
+    
+    audio.enabled = !audio.enabled;
+    soundToggle.classList.toggle('on', audio.enabled);
+    haptic(8);
+    
+    // If session is running, start/stop music to match toggle
+    if (state.isRunning) {
+      if (audio.enabled) startMusic();
+      else stopMusic();
+    } else if (audio.enabled) {
+      // Preview: brief drone fade so user hears confirmation
+      startMusic();
+    } else {
+      stopMusic();
+    }
+  });
+  
+  // ============ INIT ============
+  updateSettings();
+  
+  // Prevent screen sleep where supported
+  if ('wakeLock' in navigator) {
+    let wakeLock = null;
+    document.addEventListener('visibilitychange', async () => {
+      if (state.isRunning && document.visibilityState === 'visible') {
+        try { wakeLock = await navigator.wakeLock.request('screen'); } catch(e) {}
+      }
+    });
+  }
+</script>
+
+
+</body></html>
